@@ -1,0 +1,27 @@
+[package]
+name = "ftg"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.100"
+description = "Fast Translation Grammar"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[[bin]]
+name = "ftg"
+path = "src/main.rs"
+
+[dependencies]
+plist = { version = "=1.10.5", features = ["enable_unstable_features_that_may_break_with_minor_version_bumps"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+strip = "symbols"

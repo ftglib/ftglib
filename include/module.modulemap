@@ -1,0 +1,4 @@
+module FTG {
+    header "ftg.h"
+    export *
+}
